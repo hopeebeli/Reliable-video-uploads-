@@ -1,0 +1,114 @@
+🚀 Case Study: Reliable & Cost-Effective Video Uploads to Amazon S3
+Problem Statement
+
+A video producer needs to regularly upload large video files (100–700 MB) to Amazon S3.
+However, due to an unreliable internet connection, uploads frequently fail, causing delays and repeated retries.
+
+The goal was to design a solution that is:
+
+Fast
+
+Reliable
+
+Cost-effective
+
+Easy to operate
+
+🧠 Solution Overview
+
+The best solution is to use Amazon S3 Multipart Upload via AWS CLI.
+
+Multipart upload allows large files to be split into smaller parts and uploaded independently. If the network fails during an upload, only the failed parts need to be retried—not the entire file.
+
+🏗️ Architecture Components
+
+Client Machine
+
+Video producer’s computer
+
+Uses AWS CLI
+
+AWS CLI
+
+Automatically manages multipart uploads
+
+Handles retries and parallel uploads
+
+Amazon S3
+
+Durable, scalable object storage
+
+Reassembles uploaded parts into a single object
+
+⚙️ Step-by-Step Implementation
+
+Create an Amazon S3 Bucket
+
+Used to store uploaded video files
+
+Install and Configure AWS CLI
+
+Enables secure interaction with AWS services
+
+Upload Files Using AWS CLI
+
+aws s3 cp video.mp4 s3://video-producer-files/
+
+
+Multipart Upload Happens Automatically
+
+Files larger than 8 MB are split into parts
+
+Parts are uploaded in parallel
+
+Failed uploads resume from the last successful part
+
+✅ Why Multipart Upload Was the Best Choice
+
+Reliability
+Uploads automatically resume after network interruptions
+
+Performance
+Parallel uploads significantly reduce transfer time
+
+Cost Efficiency
+No additional services required beyond standard S3 pricing
+
+Simplicity
+Built directly into AWS CLI—no custom tooling needed
+
+💰 Cost Considerations
+
+No extra charges for multipart upload
+
+Pay only for:
+
+S3 storage
+
+Standard request costs (minimal)
+
+This makes the solution both enterprise-ready and budget-friendly.
+
+🏁 Final Outcome
+
+By leveraging Amazon S3 Multipart Upload, the video producer achieved:
+
+Faster uploads
+
+Reliable file transfers despite poor internet
+
+Lower operational complexity
+
+Minimal cost overhead
+
+This solution follows AWS best practices and aligns with real-world production requirements.
+
+📌 Key AWS Services Used
+
+Amazon S3
+
+AWS CLI
+
+S3 Multipart Upload....hashtags to use #AWS #CloudComputing #SolutionsArchitect
+#AmazonS3 #DevOps #CloudEngineering
+#AWSProjects #LearningInPublic
